@@ -33,6 +33,13 @@ public class EmployeeApiController {
 		service.add(p);
 	}
 
+    @ApiOperation(value = "Adds an employee")
+    @RequestMapping(path = "/api/employee/test", method = RequestMethod.POST)
+    public void addtest(@RequestBody EmployeeForm form) throws ApiException {
+        EmployeePojo p = convert(form);
+        service.add(p);
+    }
+
 	
 	@ApiOperation(value = "Deletes and employee")
 	@RequestMapping(path = "/api/employee/{id}", method = RequestMethod.DELETE)
